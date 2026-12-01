@@ -1,0 +1,15 @@
+# 이미지 원본 (26MB) — 압축본만 배포합니다.
+# 원본이 필요하면 로컬 폴더에서 보관하세요.
+assets/img/_src/
+
+# 로컬 미리보기 서버 설정
+.claude/
+
+# 디자인 제안서 (내부 검토용)
+preview/
+
+# OS / 편집기
+Thumbs.db
+desktop.ini
+.DS_Store
+*.swp

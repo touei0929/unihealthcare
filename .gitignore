@@ -2,6 +2,9 @@
 # 원본이 필요하면 로컬 폴더에서 보관하세요.
 assets/img/_src/
 
+# 업로드 원본 폴더 (6.5MB) — tools/prepare_equipment.py 로 assets/img/ 에 변환해 씁니다.
+PICTURES/
+
 # 로컬 미리보기 서버 설정
 .claude/
 

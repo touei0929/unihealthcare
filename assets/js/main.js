@@ -135,10 +135,12 @@
 
         if (bar) bar.style.width = (p * 100).toFixed(1) + '%';
 
-        // 사진마다 등장 구간을 조금씩 겹쳐 둡니다
+        // 사진마다 등장 구간을 조금씩 겹쳐 둡니다.
+        // 장수가 늘어도 마지막 장이 구간 안에서 끝나도록 간격을 나눠 씁니다.
+        var step = 0.68 / Math.max(1, shots.length - 1);
         Array.prototype.forEach.call(shots, function (shot, i) {
-          var from = 0.05 + i * 0.18;
-          var sp = clamp((p - from) / 0.30);
+          var from = 0.04 + i * step;
+          var sp = clamp((p - from) / 0.28);
           shot.style.opacity = sp.toFixed(3);
           shot.style.transform = 'translateX(' + ((1 - sp) * 110).toFixed(1) + 'px)';
         });

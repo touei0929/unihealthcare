@@ -535,7 +535,10 @@ body.nav-open .navtoggle i::after{transform:translateY(-6px) rotate(-45deg);}
 .pkgcard{display:flex;flex-direction:column;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:var(--r);}
 .pkgcard__media{background:var(--surface);}
 .pkgcard__media img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;}
-.pkgcard__body{padding:26px 24px 28px;}
+.pkgcard__body{padding:26px 24px 28px;flex:1;display:flex;flex-direction:column;}
+/* 항목 수가 적은 카드(전해질)도 '추천 장비' 줄이 옆 카드와 같은 높이에 오도록,
+   남는 공간을 항목 칩 아래에 모아 둔다. */
+.pkgcard__body > .chips{margin-bottom:auto;}
 .pkgcard__role{font-size:12.5px;font-weight:600;letter-spacing:-.02em;color:var(--accent-dk);}
 .pkgcard h3{margin-top:9px;font-size:23px;font-weight:700;letter-spacing:-.04em;}
 .pkgcard__desc{margin-top:11px;font-size:15px;line-height:1.75;color:var(--ink-2);}

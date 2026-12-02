@@ -35,6 +35,7 @@ ITEMS = [
     ("sd-influenza",  "SD바이오센서_인플루엔자.png",        None, "SD바이오센서", "STANDARD Q Influenza A/B"),
     ("boditech-chemichroma", "바디텍메드_CHEMICHROMA.png",  None, "바디텍메드", "Chemichroma"),
     ("boditech-trias3",      "바디텍메드_TRIAS-3(호흡기검사).png", None, "바디텍메드", "ichroma TRIAS-3"),
+    ("calth-rapid",   "캘스_레피드키트.png",               None, "캘스", "CALTH 신속진단 키트"),
     ("abbott-urometer", "애보트래피드진단_Urometer(요화학검사).jpg", None, "애보트래피드진단", "UROMETER"),
     ("beckman-au480",   "벡크만쿨터_AU480(생화학검사).jpg",   None, "벡크만쿨터", "AU480"),
     ("beckman-access2", "벡크만쿨터_Access2(면역검사).webp",  None, "벡크만쿨터", "Access 2"),

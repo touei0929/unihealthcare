@@ -87,7 +87,7 @@ index.html 의 `<meta name="description">` 에 있는 "강원 강릉 거점 사�
 - Python 3.15 · PIL · PyMuPDF 사용 가능
 - 미리보기: `python tools/serve.py 8080` (캐시 끔 — 수정이 바로 보임)
 - 사진 변환: `tools/prepare_equipment.py` (PICTURES/ → assets/img/)
-- 배포: main 에 push 하면 1~2분 뒤 https://touei0929.github.io/unihealthcare/ 에 반영
+- 배포: main 에 push 하면 1~2분 뒤 https://unihc.kr/ 에 반영
 
 ---
 

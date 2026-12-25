@@ -20,3 +20,6 @@ desktop.ini
 # 파이썬 캐시
 __pycache__/
 *.pyc
+
+# SEO 내부 문서 — 저장소가 공개라 올리지 않습니다
+docs-internal/

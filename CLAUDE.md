@@ -66,7 +66,8 @@ index.html 의 `<meta name="description">` 에 있는 "강원 강릉 거점 사�
 ### 회사 정보 (오타 수정도 임의로 하지 않는다)
 
 - 상호 (주)유니헬스케어 · 대표 전규식 · 사업자등록번호 226-81-47076
-- 주소 강원특별자치도 강릉시 임영로 176번길 14
+- 주소 강원특별자치도 강릉시 임영로 176번길 14 102호 (102호는 2026-12-26 사용자 제공)
+- 대표전화 033-641-9761 (2026-12-26 사용자 제공)
 - 담당 김동영 부장 · 010-4435-2108
 - **공식 이메일 없음** — 임시 주소를 만들어 넣지 않는다
 
@@ -86,6 +87,9 @@ index.html 의 `<meta name="description">` 에 있는 "강원 강릉 거점 사�
 - **Node.js 없음.** 빌드 도구 쓰지 말 것. 순수 HTML/CSS/JS
 - Python 3.15 · PIL · PyMuPDF 사용 가능
 - 미리보기: `python tools/serve.py 8080` (캐시 끔 — 수정이 바로 보임)
+- 페이지 · SEO 생성: `python tools/build_pages.py` → `python tools/seo_check.py` (배포 전 오류 0건 확인)
+- 안내 글 추가: `tools/pages/_template.txt` 를 복사해 쓴다. 메타 · JSON-LD · 사이트맵은 자동 생성
+- SEO 내부 문서는 `docs-internal/` (저장소가 공개라 커밋하지 않는다)
 - 사진 변환: `tools/prepare_equipment.py` (PICTURES/ → assets/img/)
 - 배포: main 에 push 하면 1~2분 뒤 https://unihc.kr/ 에 반영
 

@@ -1,0 +1,28 @@
+title: 검색 결과에 보일 제목 (뒤에 '— 유니헬스케어' 가 자동으로 붙습니다)
+desc: 검색 결과에 보일 설명. 핵심 답을 80~120자로 적습니다.
+og: 카카오톡 등으로 공유할 때 보일 제목
+---
+<section class="subhero">
+  <div class="wrap">
+    <nav class="crumb" aria-label="현재 위치">
+      <a href="index.html">홈</a><span>/</span>페이지 이름
+    </nav>
+    <h1>페이지 제목 (한 번만)</h1>
+    <p>첫 문단에 핵심 답을 먼저 적습니다.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2 class="h-section">소제목</h2>
+    <div class="prose"><p>본문</p></div>
+
+    <!-- 질문과 답은 이 형식으로 쓰면 구조화 데이터가 자동으로 만들어집니다 -->
+    <div class="faq">
+      <details class="faq__item" open>
+        <summary>질문</summary>
+        <p>답</p>
+      </details>
+    </div>
+  </div>
+</section>

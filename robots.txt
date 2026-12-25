@@ -1,0 +1,11 @@
+# 유니헬스케어 (https://unihc.kr)
+# 검색엔진과 AI 검색 로봇에 공개 페이지 전체를 허용합니다.
+# (Googlebot, Bingbot, Yeti, Daum, OAI-SearchBot, PerplexityBot, Claude-SearchBot 등)
+
+User-agent: *
+Allow: /
+Disallow: /tools/
+Disallow: /CLAUDE.md
+Disallow: /README.md
+
+Sitemap: https://unihc.kr/sitemap.xml

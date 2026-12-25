@@ -186,7 +186,7 @@
 /* ---- 검사 항목 목록 (생화학 등) ---- */
 .tgroup + .tgroup{margin-top:56px;}
 .tgroup__head{display:flex;align-items:baseline;gap:14px;padding-bottom:16px;border-bottom:2px solid var(--ink);}
-.tgroup__head h3{font-size:clamp(20px,2.2vw,25px);font-weight:700;letter-spacing:-.035em;}
+.tgroup__head h2{font-size:clamp(20px,2.2vw,25px);font-weight:700;letter-spacing:-.035em;}
 .tgroup__head span{font-size:13px;color:var(--ink-3);letter-spacing:.04em;}
 .tests{display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px;}
 .test{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:baseline;padding:15px 2px;border-bottom:1px solid var(--line);}
@@ -199,7 +199,21 @@
 .product--soon:hover{background:#fff;}
 .product__soon{margin-top:auto;padding-top:18px;font-size:12px;font-weight:600;color:var(--ink-3);letter-spacing:-.02em;}
 
+/* ---- 안내 글 (tools/pages) ---- */
+.prose{max-width:46em;}
+.prose p{margin-top:18px;font-size:16px;line-height:1.85;color:var(--ink-2);}
+.prose a,.cmp a,.faq a{color:var(--accent-dk);text-decoration:underline;text-underline-offset:3px;}
+.related__label{margin-top:44px;}
+a.chip:hover{background:var(--accent-sf);color:var(--accent-dk);}
+.section--surface a.chip{background:#fff;border:1px solid var(--line);}
+.faq{max-width:54em;margin-top:40px;border-top:2px solid var(--ink);}
+.faq__item{border-bottom:1px solid var(--line);}
+.faq__item summary{padding:22px 2px;font-size:18px;font-weight:600;line-height:1.5;letter-spacing:-.03em;cursor:pointer;}
+.faq__item summary:hover{color:var(--accent-dk);}
+.faq__item p{margin:0 0 18px;font-size:16px;line-height:1.85;color:var(--ink-2);}
+
 /* ---- 반응형 ---- */
+
 @media (max-width:1180px){
   .flows{grid-template-columns:1fr;}
   .insight__inner{grid-template-columns:1fr;gap:36px;padding-block:68px;}

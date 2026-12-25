@@ -8,6 +8,8 @@
   1. tools/categories.py 의 내용으로 products-<slug>.html 12개를 만듭니다.
   2. index.html 과 products.html 의 카드 목록
      (<!-- PRODUCTS-GRID:START --> ~ END 사이) 을 다시 씁니다.
+  3. tools/pages/*.txt 로 안내 글 페이지를 만듭니다. (새 글 쓰는 법: tools/pages/_template.txt)
+  4. tools/seo.py 를 불러 검색용 정보와 sitemap.xml 을 갱신합니다.
 
 헤더 · 푸터가 12개 페이지에서 어긋나지 않도록 하기 위한 것입니다.
 전화번호나 메뉴를 바꿀 때는 아래 HEADER / FOOTER 를 고치고 다시 실행하세요.
@@ -19,11 +21,13 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from categories import CATEGORIES  # noqa: E402
+import seo  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 TEL = "010-4435-2108"
-SITE = "https://www.unihealthcare.co.kr"
+MAIN_TEL = "033-641-9761"
+SITE = "https://unihc.kr"
 
 LOGO_SVG = """<svg class="logo__mark" viewBox="96 84 320 336" fill="none" aria-hidden="true">
         <path d="M144 132V268C144 330 194 380 256 380C318 380 368 330 368 268V132" stroke="currentColor" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/>
@@ -47,6 +51,23 @@ DISPLAY_ORDER = [
     "electrolytes", "bloodgas", "urinalysis", "hemostasis",
     "glucose", "poct", "rapid", "molecular",
 ]
+
+
+# 상세 페이지 아래에 연결할 분야
+RELATED = {
+    "chemistry": ["electrolytes", "hba1c", "immunoassay"],
+    "immunoassay": ["chemistry", "molecular", "poct"],
+    "hematology": ["hemostasis", "chemistry", "poct"],
+    "hba1c": ["glucose", "chemistry", "urinalysis"],
+    "electrolytes": ["chemistry", "bloodgas"],
+    "bloodgas": ["electrolytes", "poct"],
+    "urinalysis": ["chemistry", "hba1c"],
+    "hemostasis": ["hematology", "immunoassay"],
+    "glucose": ["hba1c", "poct"],
+    "poct": ["rapid", "glucose", "bloodgas"],
+    "rapid": ["poct", "molecular"],
+    "molecular": ["rapid", "immunoassay"],
+}
 
 
 def nav_html():
@@ -94,6 +115,9 @@ FOOTER = """<footer class="footer">
         <a href="change.html">제도 개편</a>
         <a href="index.html#depts">진료과별 장비</a>
         <a href="products.html">제품 · 시약</a>
+        <a href="services.html">공급 품목</a>
+        <a href="gangwon.html">강원 지역 안내</a>
+        <a href="faq.html">자주 묻는 질문</a>
         <a href="index.html#contact">상담 문의</a>
       </nav>
     </div>
@@ -104,8 +128,9 @@ FOOTER = """<footer class="footer">
       <span>사업자등록번호 226-81-47076</span>
     </div>
     <div class="footer__info" style="margin-top:4px;">
-      <span>주소 강원특별자치도 강릉시 임영로 176번길 14</span>
-      <span>전화 %s</span>
+      <span>주소 강원특별자치도 강릉시 임영로 176번길 14 102호</span>
+      <span>대표전화 %s</span>
+      <span>장비 상담 %s</span>
     </div>
 
     <p class="footer__copy">© 2026 UNI HEALTHCARE Co., Ltd. All rights reserved.</p>
@@ -117,7 +142,7 @@ FOOTER = """<footer class="footer">
     <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.09 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>
   </svg>
   전화 상담
-</a>""" % (LOGO_SVG, TEL, TEL)
+</a>""" % (LOGO_SVG, MAIN_TEL, TEL, TEL)
 
 
 PAGE = """<!DOCTYPE html>
@@ -127,11 +152,11 @@ PAGE = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} — 유니헬스케어</title>
 <meta name="description" content="{desc}">
-<link rel="canonical" href="{site}/products-{slug}.html">
+<link rel="canonical" href="{site}/{file}">
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="유니헬스케어">
-<meta property="og:title" content="{ko} 검사 항목 — 유니헬스케어">
+<meta property="og:title" content="{ogtitle} — 유니헬스케어">
 <meta property="og:description" content="{desc}">
 <meta property="og:locale" content="ko_KR">
 
@@ -140,7 +165,7 @@ PAGE = """<!DOCTYPE html>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <!-- Pretendard 가 차단되는 환경을 위한 대체 폰트 -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&amp;display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/page.css">
 </head>
@@ -150,7 +175,7 @@ PAGE = """<!DOCTYPE html>
 <a class="skip" href="#main">본문 바로가기</a>
 
 <!-- 이 파일은 tools/build_pages.py 가 생성합니다. 직접 고치지 마시고
-     tools/categories.py 를 수정한 뒤 다시 실행하세요. -->
+     {source} 를 수정한 뒤 다시 실행하세요. -->
 
 {header}
 
@@ -165,7 +190,7 @@ PAGE = """<!DOCTYPE html>
 
     <p class="subhero__meta">검사 항목 {count} · 장비 선택 기준 {checkcount}</p>
 
-    <h1>{ko} 검사</h1>
+    <h1>{h1}</h1>
 
     <p>{intro}</p>
   </div>
@@ -196,6 +221,11 @@ PAGE = """<!DOCTYPE html>
 
     <div class="checks reveal">
 {checks}
+    </div>
+
+    <p class="depts__label related__label">함께 보는 검사 분야</p>
+    <div class="chips">
+{related}
     </div>
 
   </div>
@@ -239,7 +269,7 @@ def groups_html(groups):
         blocks.append(
             '    <div class="tgroup reveal">\n'
             '      <div class="tgroup__head">\n'
-            '        <h3>%s</h3><span>%s</span>\n'
+            '        <h2>%s</h2><span>%s</span>\n'
             '      </div>\n'
             '      <div class="tests">\n%s\n      </div>\n'
             '    </div>' % (ko, en, "\n".join(rows))
@@ -257,6 +287,38 @@ def checks_html(checks):
             '      </div>' % (i, title, note)
         )
     return "\n".join(rows)
+
+
+def related_html(slug):
+    names = {c["slug"]: c["ko"] for c in CATEGORIES}
+    links = [("products-%s.html" % s, names[s]) for s in RELATED[slug]]
+    links.append(("services.html", "공급 품목과 서비스"))
+    return "\n".join('      <a class="chip" href="%s">%s</a>' % link for link in links)
+
+
+def build_article(path):
+    """tools/pages/이름.txt → 이름.html
+
+    파일 맨 위에 '키: 값' 줄을 적고, --- 아래에 본문 HTML 을 씁니다.
+    """
+    with open(path, encoding="utf-8") as f:
+        head, body = f.read().split("\n---\n", 1)
+    meta = dict(line.split(": ", 1) for line in head.splitlines() if ": " in line)
+    name = os.path.splitext(os.path.basename(path))[0] + ".html"
+
+    before, rest = PAGE.split('<main id="main">', 1)
+    after = rest.split("</main>", 1)[1]
+    page = before.format(
+        title=meta["title"], desc=meta["desc"], ogtitle=meta["og"], site=SITE, file=name,
+        source="tools/pages/" + os.path.basename(path),
+        header=HEADER.replace(' aria-current="page"', ""),
+    ) + '<main id="main">\n\n' + body.strip() + "\n\n</main>" + after.format(footer=FOOTER)
+
+    if meta.get("noindex") == "yes":
+        page = page.replace("<title>", '<meta name="robots" content="noindex">\n<base href="/">\n<title>', 1)
+        page = re.sub(r'<link rel="canonical".*?\n', "", page)
+    write(os.path.join(ROOT, name), page)
+    print("  %s" % name)
 
 
 def grid_html(indent="      "):
@@ -312,7 +374,11 @@ def main():
             title=c["title"],
             desc=c["desc"],
             site=SITE,
-            slug=c["slug"],
+            file="products-%s.html" % c["slug"],
+            h1=c.get("h1", c["ko"] + " 검사"),
+            ogtitle=c.get("h1", c["ko"] + " 검사") + " 항목",
+            source="tools/categories.py",
+            related=related_html(c["slug"]),
             ko=c["ko"],
             en=c["en"],
             count=sum(len(items) for _, _, items in c["groups"]),
@@ -333,6 +399,14 @@ def main():
     print("카드 목록 갱신")
     patch_grid("index.html")
     patch_grid("products.html")
+
+    print("안내 글 생성")
+    pages = os.path.join(ROOT, "tools", "pages")
+    for filename in sorted(os.listdir(pages)):
+        if filename.endswith(".txt") and not filename.startswith("_"):
+            build_article(os.path.join(pages, filename))
+
+    seo.main()
 
     total = sum(sum(len(i) for _, _, i in c["groups"]) for c in CATEGORIES)
     print("완료 — %d개 분야 / 검사 항목 %d개" % (len(CATEGORIES), total))

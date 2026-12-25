@@ -1,0 +1,94 @@
+title: 자주 묻는 질문 | 진단검사 장비 · 시약 상담과 거래처 변경
+desc: 유니헬스케어는 어떤 업체인지, 강원 어느 지역까지 상담하는지, 장비 비용은 무엇으로 정해지는지, 시약 거래처를 바꿀 때 무엇을 확인하는지 답합니다.
+og: 진단검사 장비 · 시약 자주 묻는 질문
+---
+<section class="subhero">
+  <div class="wrap">
+    <nav class="crumb" aria-label="현재 위치">
+      <a href="index.html">홈</a><span>/</span>자주 묻는 질문
+    </nav>
+    <h1>자주 묻는 질문</h1>
+    <p>진단검사 장비와 시약을 상담하실 때 자주 확인하시는 내용을 모았습니다.</p>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="wrap">
+
+    <h2 class="h-section">회사와 상담</h2>
+    <div class="faq">
+      <details class="faq__item" open>
+        <summary>유니헬스케어는 어떤 회사인가요?</summary>
+        <p>(주)유니헬스케어는 강원특별자치도 강릉시에 있는 의료기기 유통판매 업체입니다. 병원과 의원에 진단검사 장비, 진단검사 시약, 검사실 소모품을 공급합니다. 대표는 전규식입니다.</p>
+      </details>
+      <details class="faq__item">
+        <summary>사무실은 어디에 있나요?</summary>
+        <p>강원특별자치도 강릉시 임영로 176번길 14 102호에 있습니다. 방문하시기 전에 010-4435-2108로 먼저 연락해 주세요.</p>
+      </details>
+      <details class="faq__item">
+        <summary>강원도 어느 지역까지 상담하나요?</summary>
+        <p>강원 전지역을 상담합니다. 강릉을 거점으로 춘천, 원주, 동해, 삼척, 속초, 양양, 홍천, 정선 등 영동과 영서 권역을 직접 방문합니다. 지역별 안내는 <a href="gangwon.html">강원 지역 안내</a>에 있습니다.</p>
+      </details>
+      <details class="faq__item">
+        <summary>상담은 어떻게 신청하나요?</summary>
+        <p>전화로 신청합니다. 장비와 시약 상담은 010-4435-2108, 대표전화는 033-641-9761이며 상담 시간은 평일 09:00부터 18:00까지입니다.</p>
+      </details>
+      <details class="faq__item">
+        <summary>방문하지 않고 전화로만 상담할 수 있나요?</summary>
+        <p>검사 항목과 월 검사 건수를 알려주시면 전화로 대략의 방향을 안내해 드립니다. 장비를 설치하려면 공간과 전원을 확인해야 하므로 최종 구성은 방문한 뒤에 정합니다.</p>
+      </details>
+      <details class="faq__item">
+        <summary>방문 상담이나 견적에 비용이 드나요?</summary>
+        <p>방문 상담과 견적 산출에는 비용이 들지 않습니다.</p>
+      </details>
+    </div>
+
+    <h2 class="h-section" style="margin-top:88px;">장비와 시약</h2>
+    <div class="faq">
+      <details class="faq__item" open>
+        <summary>어떤 장비와 시약을 공급하나요?</summary>
+        <p>혈액검사, 화학검사, 면역검사, 현장검사(POCT) 장비와 시약, 신속진단 키트, 혈액진공튜브와 니들 아답터 같은 검사실 소모품을 공급합니다. 전체 목록은 <a href="services.html">공급 품목과 서비스</a>에 있습니다.</p>
+      </details>
+      <details class="faq__item">
+        <summary>장비 도입 비용은 무엇으로 정해지나요?</summary>
+        <p>검사 항목, 월 검사 건수, 장비의 처리량, 구입인지 임대인지에 따라 달라집니다. 장비 가격과 함께 전용 시약 단가, 정도관리용 시약, 소모품, 점검 비용까지 더해 비교해야 실제 부담을 알 수 있습니다.</p>
+      </details>
+      <details class="faq__item">
+        <summary>작은 의원은 어떤 검사 장비부터 들이나요?</summary>
+        <p>검사 건수가 많고 운용이 단순한 항목부터 검토합니다. 의원에서는 생화학, 혈구(CBC), 전해질이 기본 조합이고, 건수가 적으면 POCT나 신속진단 키트로 시작할 수 있습니다. 진료과별 구성은 <a href="index.html#depts">진료과별 장비</a>에서 확인하실 수 있습니다.</p>
+      </details>
+      <details class="faq__item">
+        <summary>위탁검사를 모두 원내검사로 바꿔야 하나요?</summary>
+        <p>그렇지 않습니다. 건수가 많은 항목은 원내 수행이, 건수가 적거나 전용 장비가 필요한 항목은 위탁이 나을 수 있습니다. 항목별 건수와 위탁 단가를 놓고 나누어 판단합니다. 비교 방법은 <a href="change.html">위 · 수탁 개편 안내</a>에 있습니다.</p>
+      </details>
+      <details class="faq__item">
+        <summary>시약이나 소모품만 따로 구입할 수 있나요?</summary>
+        <p>품목별로 확인이 필요합니다. 제품명과 규격, 월 사용량을 알려주시면 공급 가능 여부를 안내해 드립니다. 시약은 쓰고 있는 장비에 맞는 제품인지도 함께 확인합니다.</p>
+      </details>
+      <details class="faq__item">
+        <summary>시약 거래처를 바꿀 때 무엇을 확인해야 하나요?</summary>
+        <p>기존 계약의 기간과 해지 조건, 장비가 임대인지 병원 소유인지, 남은 시약의 수량과 유효기간을 먼저 확인합니다. 시약의 제조사나 종류가 바뀌면 검사실에서 결과 비교와 참고범위 확인을 마친 뒤 전환해야 합니다.</p>
+      </details>
+      <details class="faq__item">
+        <summary>설치한 뒤에도 관리를 받을 수 있나요?</summary>
+        <p>설치와 사용 교육, 정기 점검, 시약 공급을 같은 담당자가 이어서 맡습니다.</p>
+      </details>
+    </div>
+
+  </div>
+</section>
+
+
+<section class="cta">
+  <div class="wrap cta__inner">
+    <div>
+      <h2>찾는 답이 없으면<br>전화로 물어보세요.</h2>
+      <p>검사 항목표나 월 검사 건수를 준비해 주시면 더 구체적으로 안내해 드립니다.</p>
+    </div>
+    <div class="cta__actions">
+      <a class="btn btn--primary" href="tel:010-4435-2108">전화 상담 010-4435-2108</a>
+      <a class="btn btn--onink" href="index.html#contact">상담 안내 보기</a>
+    </div>
+  </div>
+</section>

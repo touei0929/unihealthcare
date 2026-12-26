@@ -47,8 +47,8 @@ og: 진단검사 장비 · 시약 자주 묻는 질문
     <h2 class="h-section" style="margin-top:88px;">장비와 시약</h2>
     <div class="faq">
       <details class="faq__item" open>
-        <summary>어떤 장비와 시약을 공급하나요?</summary>
-        <p>혈액검사, 화학검사, 면역검사, 현장검사(POCT) 장비와 시약, 신속진단 키트, 혈액진공튜브와 니들 아답터 같은 검사실 소모품을 공급합니다. 전체 목록은 <a href="services.html">공급 품목과 서비스</a>에 있습니다.</p>
+        <summary>어떤 검사장비와 시약을 공급하나요?</summary>
+        <p>혈액검사, 화학검사, 면역검사, 현장검사(POCT) 장비와 시약, 신속검사 키트, 혈액진공튜브와 니들 아답터 같은 채혈 소모품을 공급합니다. 전체 목록은 <a href="services.html">공급 품목과 서비스</a>에 있습니다.</p>
       </details>
       <details class="faq__item">
         <summary>장비 도입 비용은 무엇으로 정해지나요?</summary>
